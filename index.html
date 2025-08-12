@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Luckerys SMP - Přihláška a seznam banů</title>
+<style>
+  body {
+    background: #121212;
+    color: #eee;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+  }
+  h1, h2 {
+    color: #ffa500;
+    margin-bottom: 10px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 30px;
+  }
+  th, td {
+    border: 1px solid #555;
+    padding: 8px;
+    text-align: left;
+  }
+  th {
+    background-color: #333;
+  }
+  form {
+    background: #222;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 600px;
+  }
+  label {
+    display: block;
+    margin-top: 12px;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: none;
+    background: #333;
+    color: #eee;
+    font-size: 14px;
+  }
+  textarea {
+    resize: vertical;
+  }
+  button {
+    margin-top: 20px;
+    background-color: #ffa500;
+    color: #222;
+    font-weight: bold;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  button:hover {
+    background-color: #ff7f00;
+  }
+  .success {
+    color: #0f0;
+    margin-top: 15px;
+    font-weight: bold;
+  }
+  .error {
+    color: #f33;
+    margin-top: 15px;
+    font-weight: bold;
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  (function(){
+    emailjs.init('TVUJ_EMAILJS_USERID'); // sem dej svůj EmailJS user ID
+  })();
+
+  function sendApplication(event) {
+    event.preventDefault();
+
+    // Základní validace (můžeš rozšířit)
+    let form = document.getElementById('applicationForm');
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const serviceID = 'tvuj_service_id';    // EmailJS service ID
+    const templateID = 'tvuj_template_id';  // EmailJS template ID
+
+    // Sestav data z formuláře
+    const data = {};
+    for (let i=0; i<form.elements.length; i++) {
+      const el = form.elements[i];
+      if (el.name) data[el.name] = el.value;
+    }
+
+    emailjs.send(serviceID, templateID, data)
+    .then(() => {
+      document.getElementById('status').innerHTML = '<span class="success">Přihláška byla odeslána! Děkujeme.</span>';
+      form.reset();
+    }, (err) => {
+      document.getElementById('status').innerHTML = '<span class="error">Chyba při odesílání: ' + JSON.stringify(err) + '</span>';
+    });
+  }
+</script>
+</head>
+<body>
+
+<h1>Luckerys SMP</h1>
+
+<h2>Seznam banů</h2>
+<table>
+  <thead>
+    <tr><th>Nick</th><th>Důvod</th><th>Na jak dlouho</th></tr>
+  </thead>
+  <tbody id="banList">
+    <tr><td>Skelen</td><td>Cheatování</td><td>Permanentně</td></tr>
+    <tr><td>Dareos</td><td>Trolling</td><td>30 dní</td></tr>
+    <tr><td>Mateo</td><td>Spamování</td><td>7 dní</td></tr>
+  </tbody>
+</table>
+
+<h2>Přihláška na pozici</h2>
+<form id="applicationForm" onsubmit="sendApplication(event)">
+
+  <label for="nick">Tvůj Minecraft nick:</label>
+  <input type="text" id="nick" name="nick" required />
+
+  <label for="role">Na jakou pozici se hlásíš?</label>
+  <select id="role" name="role" required>
+    <option value="" disabled selected>Vyber pozici</option>
+    <option value="Builder">Builder</option>
+    <option value="Admin">Admin</option>
+    <option value="Moderátor">Moderátor</option>
+    <option value="Redstoner">Redstoner</option>
+  </select>
+
+  <label for="q1">1. Jak dlouho hraješ Minecraft?</label>
+  <input type="text" id="q1" name="q1" required />
+
+  <label for="q2">2. Proč chceš být na této pozici?</label>
+  <textarea id="q2" name="q2" rows="2" required></textarea>
+
+  <label for="q3">3. Máš zkušenosti s podobnými servery? Jaké?</label>
+  <textarea id="q3" name="q3" rows="2" required></textarea>
+
+  <label for="q4">4. Kolik času týdně můžeš serveru věnovat?</label>
+  <input type="text" id="q4" name="q4" required />
+
+  <label for="q5">5. Jak bys popsal svůj styl hraní?</label>
+  <textarea id="q5" name="q5" rows="2" required></textarea>
+
+  <label for="q6">6. Umíš pracovat v týmu?</label>
+  <select id="q6" name="q6" required>
+    <option value="" disabled selected>Vyber odpověď</option>
+    <option value="Ano">Ano</option>
+    <option value="Ne">Ne</option>
+  </select>
+
+  <label for="q7">7. Co bys chtěl/a na serveru zlepšit?</label>
+  <textarea id="q7" name="q7" rows="2" required></textarea>
+
+  <label for="q8">8. Jaké pluginy nebo mody znáš a ovládáš?</label>
+  <textarea id="q8" name="q8" rows="2" required></textarea>
+
+  <label for="q9">9. Jak řešíš konflikty s hráči?</label>
+  <textarea id="q9" name="q9" rows="2" required></textarea>
+
+  <label for="q10">10. Máš nějaké reference od jiných serverů nebo hráčů?</label>
+  <textarea id="q10" name="q10" rows="2" required></textarea>
+
+  <label for="q11">11. Proč si myslíš, že jsi vhodný/á na tuto pozici?</label>
+  <textarea id="q11" name="q11" rows="2" required></textarea>
+
+  <label for="q12">12. Máš zkušenosti s redstonem (pokud se hlásíš na redstonera)?</label>
+  <select id="q12" name="q12" required>
+    <option value="" disabled selected>Vyber odpověď</option>
+    <option value="Ano">Ano</option>
+    <option value="Ne">Ne</option>
+  </select>
+
+  <label for="q13">13. Jak bys popsal své komunikační schopnosti?</label>
+  <textarea id="q13" name="q13" rows="2" required></textarea>
+
+  <label for="q14">14. Jsi ochotný/á dodržovat pravidla serveru i mimo hru?</label>
+  <select id="q14" name="q14" required>
+    <option value="" disabled selected>Vyber odpověď</option>
+    <option value="Ano">Ano</option>
+    <option value="Ne">Ne</option>
+  </select>
+
+  <label for="q15">15. Jak se vypořádáš s kritikou?</label>
+  <textarea id="q15" name="q15" rows="2" required></textarea>
+
+  <label for="q16">16. Máš zkušenosti s moderováním nebo správou serveru?</label>
+  <select id="q16" name="q16" required>
+    <option value="" disabled selected>Vyber odpověď</option>
+    <option value="Ano">Ano</option>
+    <option value="Ne">Ne</option>
+  </select>
+
+  <label for="q17">17. Co tě motivuje dělat práci pro server?</label>
+  <textarea id="q17" name="q17" rows="2" required></textarea>
+
+  <label for="q18">18. Umíš pracovat s pluginy (např. permissions, economy)?</label>
+  <select id="q18" name="q18" required>
+    <option value="" disabled selected>Vyber odpověď</option>
+    <option value="Ano">Ano</option>
+    <option value="Ne">Ne</option>
+  </select>
+
+  <label for="q19">19. Jaká je tvoje oblíbená část Minecraftu (stavění, přežití, redstone...)?</label>
+  <textarea id="q19" name="q19" rows="2" required></textarea>
+
+  <label for="q20">20. Něco, co bys nám chtěl/a ještě říct?</label>
+  <textarea id="q20" name="q20" rows="2" required></textarea>
+
+  <button type="submit">Odeslat přihlášku</button>
+  <div id="status"></div>
+</form>
+
+</body>
+</html>
